@@ -9,7 +9,7 @@
       },
       "connection": {
         "title": "Connect to your matrix",
-        "description": "Select the exact model. Setup reads its status without changing any routes.",
+        "description": "Select the exact model. Use the Telnet port for Blustream or the HTTP port for No Hassle AV. Setup reads its status without changing any routes.",
         "data": {"host": "Host or IP address", "port": "Port", "name": "Name", "model": "Model"}
       },
       "reconfigure": {
@@ -32,7 +32,7 @@
     "step": {
       "init": {
         "title": "Source names",
-        "description": "Optional names for the numbered matrix inputs. Leave a field blank to use its device label. Match your dashboard source values to the resulting names.",
+        "description": "Optional names for the numbered matrix inputs. Blank fields use device labels or numbered inputs. Match your dashboard source values to the resulting names.",
         "data": {
           "input_1": "Input 1", "input_2": "Input 2", "input_3": "Input 3", "input_4": "Input 4",
           "input_5": "Input 5", "input_6": "Input 6", "input_7": "Input 7", "input_8": "Input 8"

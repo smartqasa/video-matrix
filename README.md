@@ -1,24 +1,19 @@
 # Video Matrix
 
-A local Home Assistant integration for video matrix routing. No Hassle AV is the
-first supported manufacturer. Device protocols sit behind a shared interface so
-future Blustream and other drivers use the same entities and dashboard card.
+A local Home Assistant integration for video matrix routing. No Hassle AV
+and Blustream use the same media player entities and dashboard card.
 
 ## Status
 
-The current preview, **0.1.0b4**, is available for installation through HACS.
-Implemented and tested with Home Assistant 2026.9.1 and Python 3.14; the first
-release targets HA 2026.9 or newer. Automated tests use simulated devices.
-Direct JSON switching and route readback have been exercised on the NHAV-8X16V5.
-Physical picture changes still need a hardware acceptance test.
+The **0.1.0b5** preview adds the Blustream C88CS alongside No Hassle AV.
+Automated tests use simulated devices
+with Home Assistant 2026.9.1 and Python 3.14. Both models still require physical
+picture verification.
 
 | Manufacturer | Model | Inputs | Independent outputs | Feedback |
 | --- | --- | --- | --- | --- |
-| No Hassle AV | NHAV-8X16V5 | 8 | 8 mirrored HDMI/HDBaseT pairs | `allsource` |
-
-Sixteen connectors do not mean sixteen independent routes. Other models and
-manufacturers are not advertised until their drivers are implemented and tested.
-See [protocol evidence](docs/nohassle-protocol.md).
+| No Hassle AV | NHAV-8X16V5 | 8 | 8 mirrored HDMI/HDBaseT pairs | [HTTP JSON](docs/nohassle-protocol.md) |
+| Blustream | C88CS | 8 | 8 HDBaseT zones, HDMI mirrors zone 1 | [TCP OUTSTA](docs/blustream-protocol.md) |
 
 ## Behavior
 
@@ -28,7 +23,7 @@ See [protocol evidence](docs/nohassle-protocol.md).
 - Serialized switching and read-back confirmation. Up to three reads, half a
   second apart, allow routes to settle. Transient read failures and stale command
   acknowledgements also use this bounded retry budget. Writes are never repeated.
-- Failed reads mark outputs unavailable. A valid power state of zero means off.
+- Failed reads mark outputs unavailable. A reported power-off state appears as off.
   There are no unverified power, volume, or playback controls.
 - Optional friendly source names mapped to stable input numbers. Duplicate names
   are disambiguated, without merging channels.
@@ -39,7 +34,7 @@ See [protocol evidence](docs/nohassle-protocol.md).
 1. Open **HACS → ⋮ → Custom repositories**.
 2. Add `https://github.com/smartqasa/video-matrix` with type **Integration**.
 3. Open **Video Matrix** in HACS and choose **Download**. Expand
-   **Need a different version?** and select the `0.1.0b4` prerelease. HACS downloads
+   **Need a different version?** and select the `0.1.0b5` prerelease. HACS downloads
    the files into the correct directory. Restart HA if HACS requests it.
 4. Enable beta update tracking under
    **Settings → Devices & services → HACS → Video Matrix**. Under **Diagnostic**,
@@ -48,10 +43,16 @@ See [protocol evidence](docs/nohassle-protocol.md).
    **Pre-release** switch on. Selecting a beta download alone does not enable
    beta update tracking.
 5. Open **Settings → Devices & services → Add integration → Video Matrix**.
-   Select **No Hassle AV**, enter the host/IP and HTTP port (normally 80), and
-   choose **NHAV-8X16V5**. Setup validates a read without changing routes.
+   Choose the manufacturer, enter the host or IP address and choose your model. Setup reads routing
+   without switching any outputs.
+   - **No Hassle AV → NHAV-8X16V5** uses HTTP, normally port 80.
+   - **Blustream → C88CS** uses Telnet, normally port 23. Enable Telnet access
+     on the matrix and use its configured port. Keep this connection on a trusted LAN.
 6. Optionally use **Configure** to override input names. Blank fields use device
-   labels. Rename output entities and assign their areas through HA.
+   labels or, for the C88CS, `Input 1` through `Input 8`. Rename output entities and\n   assign their areas through HA.
+
+For a second matrix, repeat steps 5 and 6 with a distinct name. Existing entries
+keep their entity IDs and source names.
 
 The repository is public and its default `main` branch contains the complete
 `custom_components/video_matrix` directory and `hacs.json`. This lets HACS validate
@@ -69,7 +70,7 @@ See [HACS switch documentation](https://hacs.xyz/docs/use/entities/switch/).
 For installation without HACS, copy `custom_components/video_matrix` from the
 desired release into HA's `/config/custom_components/` and restart HA.
 
-This profile uses the documented unauthenticated HTTP endpoint. HTTPS,
+The No Hassle AV profile uses the documented unauthenticated HTTP endpoint. HTTPS,
 authentication, older `SwitchStatus` firmware, and alternate endpoints are not
 automatically guessed. Unsupported or incomplete status fails visibly.
 

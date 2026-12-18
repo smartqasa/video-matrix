@@ -11,8 +11,7 @@ media_player.select_source + source/source_list
              |
     drivers.base.MatrixDriver
              |
-    NoHassleDriver today
-    Blustream / other drivers later
+    NoHassleDriver (HTTP) / BlustreamDriver (TCP)
 ```
 
 ## Boundaries

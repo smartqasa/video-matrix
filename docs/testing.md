@@ -3,7 +3,7 @@
 ## Automated tests
 
 Tests run in Home Assistant's custom-integration harness, with local fake HTTP
-servers where transport matters. They do not contact household devices.
+and TCP servers where transport matters. They do not contact household devices.
 
 `fixtures/video_status.json` is a **reconstructed minimal response** using the
 documented field shape and route values with illustrative labels. It is not a
@@ -21,6 +21,14 @@ with the real HTTP driver, including unchanged routes after an outage. Lifecycle
 tests overlap standard source-selection actions with unload, verify queued
 commands are rejected, and cover cancellation, cleanup retries, and repeated
 setup without closing HA's shared HTTP session.
+
+## Blustream C88CS checks
+
+The [C88CS protocol notes](blustream-protocol.md) distinguish hardware checks
+from simulations. The TCP tests replay a normalized OUTSTA capture and simulate
+switching, fragmented replies, invalid tables, interruptions and recovery.
+Use the hardware checklist below with the C88CS HDMI mirror on zone 1 only.
+For power tests, inspect the Power column in a complete OUTSTA response.
 
 ## Live checks on September 10, 2026
 

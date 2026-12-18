@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from aiohttp import ClientSession
 
 from .base import MatrixDriver, MatrixIdentity
+from .blustream import C88CS, BlustreamDriver
+from .blustream import DEFAULT_PORT as BLUSTREAM_PORT
 from .nohassle import NHAV_8X16V5, NoHassleDriver
 
 
@@ -25,5 +27,11 @@ DRIVERS = {
         models={NHAV_8X16V5.model: NHAV_8X16V5},
         default_port=80,
         factory=NoHassleDriver,
+    ),
+    "blustream": DriverRegistration(
+        name=C88CS.manufacturer,
+        models={C88CS.model: C88CS},
+        default_port=BLUSTREAM_PORT,
+        factory=BlustreamDriver,
     ),
 }
